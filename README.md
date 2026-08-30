@@ -2,7 +2,13 @@
 
 This repository publishes versioned snapshots of Seoul Beauty Trip's public provider-listed price dataset. It is designed for research, citation, audit, and reproducible release management—not as a backlink-only landing page.
 
-The initial public release is `2026-08-31`. Before the first push, an authorized maintainer will download the live distributions in one retrieval session, validate them, add the resulting files under `data/`, and generate `release-manifest.json`. The manifest—not this README—will hold the observed record counts, byte counts, retrieval timestamps, and SHA-256 checksums.
+The `2026-08-31` release is published and immutable. It contains 829 provider-listed service-price records in matching CSV and JSON files. The release manifest records retrieval times, byte counts, validation status, and SHA-256 checksums; the GitHub release publishes the two data files and the same manifest as downloadable assets.
+
+## About the source directory
+
+[Seoul Beauty Trip](https://seoulbeautytrip.com/) is an English provider directory and booking-enquiry coordination service for international visitors comparing beauty, wellness, dental, and Korean medicine providers in Seoul. The site publishes current provider profiles, provider-listed price menus where supplied, comparison guides, and an English enquiry route.
+
+The directory is not a clinic or medical authority. A published price is not a final quote, and a listing does not establish treatment suitability, medical quality, or current availability. Those points must be confirmed with the provider.
 
 ## Canonical resources
 
@@ -24,7 +30,7 @@ The live CSV and JSON are current distributions and may change as published prov
 | Unit of observation | One published service-price item for one provider profile |
 | Price representation | Provider-listed text, preserved without currency conversion, averaging, estimation, or normalization |
 
-The files for the initial release must be retrieved on 2026-08-31 and documented in the manifest before publication. Do not label a later download as the `2026-08-31` snapshot. Use the actual retrieval date (and a sequence suffix if more than one release is created on the same date).
+The files for the initial release were retrieved on 2026-08-31 KST and documented in the manifest before publication. Do not label a later download as the `2026-08-31` snapshot. Use the actual retrieval date (and a sequence suffix if more than one release is created on the same date).
 
 ## Inclusion method
 
@@ -147,13 +153,15 @@ Do not overwrite an immutable release. Correct the live record through the docum
 
 No separate open-data license has been granted for this repository. Read `LICENSE-NOTICE.md` before copying, redistributing, or creating a public mirror. Citation and linking do not themselves grant permission to reproduce the dataset.
 
-## First-push gate
+## Published release verification
 
-Do not publish the repository until all of the following are complete:
+The initial release passed these checks before publication:
 
-- [ ] `data/current-seoul-beauty-prices.csv` and `.json` were retrieved in the same 2026-08-31 session.
-- [ ] `release-manifest.json` contains observed retrieval times, record counts, byte counts, and SHA-256 checksums.
-- [ ] CSV/JSON validation and profile spot checks passed or exceptions are documented.
-- [ ] The assigned GitHub repository URL has been added to `CITATION.cff` and `dataset-metadata.json` without replacing the canonical methodology URL.
-- [ ] The release tag is `2026-08-31`, and the repository files match the manifest.
-- [ ] `LICENSE-NOTICE.md` remains present; no open license is asserted without explicit authorization.
+- `data/current-seoul-beauty-prices.csv` and `.json` were retrieved in the same 2026-08-31 KST session.
+- Both formats contain 829 normalized records and were verified as equivalent.
+- `release-manifest.json` records retrieval times, record counts, byte counts, validation status, and SHA-256 checksums.
+- `CITATION.cff` and `dataset-metadata.json` identify the repository, immutable release, canonical methodology page, and release assets.
+- The public release tag is `2026-08-31`, with CSV, JSON, and manifest assets.
+- `LICENSE-NOTICE.md` remains present; no open license is asserted without explicit authorization.
+
+Run `node scripts/verify-release.mjs --verify` for the checked-in files and `node scripts/verify-release.mjs --verify-assets` for the immutable GitHub release assets.
