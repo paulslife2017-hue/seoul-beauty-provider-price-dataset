@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Cite the immutable 2026-08-31 GitHub release and the canonical methodology page. Verify release counts and SHA-256 checksums in release-manifest.json, and recheck current provider-listed prices before relying on a record."
+title: "Seoul Beauty Provider Price Dataset 2026"
+type: dataset
+authors:
+  - name: "Seoul Beauty Trip"
+    website: "https://seoulbeautytrip.com"
+version: "2026-08-31"
+date-released: 2026-08-31
+url: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31"
+repository-code: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset"
+abstract: >-
+  Initial versioned snapshot, released 2026-08-31, of provider-listed
+  service-price records exported from currently active Seoul Beauty Trip
+  provider profiles. Listed price text is preserved without averages,
+  estimates, or currency conversions. The listing record update date is not a
+  price-verification date, and current details require provider confirmation.
+keywords:
+  - Seoul
+  - Korea
+  - beauty services
+  - provider-listed prices
+  - travel research
+  - open methodology
+identifiers:
+  - type: url
+    value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31"
+    description: "Immutable 2026-08-31 GitHub release"
+  - type: url
+    value: "https://seoulbeautytrip.com/research/seoul-beauty-provider-price-dataset-2026"
+    description: "Canonical methodology and research page"
+  - type: url
+    value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.csv"
+    description: "Immutable 2026-08-31 CSV release asset"
+  - type: url
+    value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.json"
+    description: "Immutable 2026-08-31 JSON release asset"

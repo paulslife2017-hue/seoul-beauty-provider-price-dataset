@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "dataset": "Seoul Beauty Provider Price Dataset 2026",
+  "release": {
+    "tag": "2026-08-31",
+    "repositoryUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset",
+    "releaseUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31",
+    "immutable": true
+  },
+  "retrieval": {
+    "startedAtUtc": "2026-08-30T17:06:25.216Z",
+    "startedAtKst": "2026-08-31T02:06:25.216+09:00",
+    "completedAtUtc": "2026-08-30T17:06:25.216Z",
+    "completedAtKst": "2026-08-31T02:06:25.216+09:00"
+  },
+  "recordCount": 829,
+  "schema": {
+    "fields": [
+      "provider_name",
+      "category",
+      "area",
+      "service_name",
+      "listed_price",
+      "tax_status",
+      "profile_url",
+      "listing_record_updated",
+      "scope_note"
+    ],
+    "requiredNonemptyFields": [
+      "provider_name",
+      "service_name",
+      "listed_price",
+      "profile_url",
+      "scope_note"
+    ],
+    "taxStatusValues": [
+      "included",
+      "excluded",
+      "unknown"
+    ],
+    "listingRecordUpdatedFormat": "empty or YYYY-MM-DD"
+  },
+  "files": [
+    {
+      "path": "data/current-seoul-beauty-prices.csv",
+      "mediaType": "text/csv",
+      "sourceUrl": "https://seoulbeautytrip.com/data/current-seoul-beauty-prices.csv",
+      "releaseAssetUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.csv",
+      "retrievedAtUtc": "2026-08-30T17:06:25.216Z",
+      "retrievedAtKst": "2026-08-31T02:06:25.216+09:00",
+      "recordCount": 829,
+      "byteCount": 343925,
+      "sha256": "8ae727f4d7839683b8a11a002a29a86f4e682ae933f54cb05d37877dbc6c1591"
+    },
+    {
+      "path": "data/current-seoul-beauty-prices.json",
+      "mediaType": "application/json",
+      "sourceUrl": "https://seoulbeautytrip.com/data/current-seoul-beauty-prices.json",
+      "releaseAssetUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.json",
+      "retrievedAtUtc": "2026-08-30T17:06:25.216Z",
+      "retrievedAtKst": "2026-08-31T02:06:25.216+09:00",
+      "recordCount": 829,
+      "byteCount": 501305,
+      "sha256": "5686c3ce2a6073c8a48c734169336fe0d17f52594455b84311dcaff86959fec0"
+    }
+  ],
+  "validation": {
+    "schemaValid": true,
+    "csvJsonNormalizedEquivalent": true,
+    "normalization": "Trim outer whitespace, replace embedded CR/LF with one space, and remove the CSV-only spreadsheet-formula safety apostrophe.",
+    "validatedAtUtc": "2026-08-30T17:14:11.208Z",
+    "validatedAtKst": "2026-08-31T02:14:11.208+09:00"
+  }
+}

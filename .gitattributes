@@ -1,0 +1,11 @@
+# Preserve downloaded release artifacts byte-for-byte so manifest checksums
+# remain identical across Windows, macOS, Linux, GitHub raw files, and assets.
+/data/*.csv -text
+/data/*.json -text
+
+# Maintained metadata is normalized separately and is not checksummed as data.
+/release-manifest.json text eol=lf
+/dataset-metadata.json text eol=lf
+/CITATION.cff text eol=lf
+/*.md text eol=lf
+/scripts/*.mjs text eol=lf

@@ -1,0 +1,75 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Seoul Beauty Provider Price Dataset 2026",
+  "description": "Immutable 2026-08-31 snapshot of provider-listed service-price records exported from currently active Seoul Beauty Trip provider profiles. Price text is preserved without averages, estimates, or currency conversions; record update dates are not price-verification dates.",
+  "url": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31",
+  "identifier": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31",
+  "sameAs": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset",
+  "version": "2026-08-31",
+  "dateCreated": "2026-08-31",
+  "datePublished": "2026-08-31",
+  "dateModified": "2026-08-31",
+  "temporalCoverage": "2026-08-31",
+  "creator": {
+    "@type": "Organization",
+    "name": "Seoul Beauty Trip",
+    "url": "https://seoulbeautytrip.com"
+  },
+  "isBasedOn": [
+    "https://seoulbeautytrip.com/research/seoul-beauty-provider-price-dataset-2026",
+    "https://seoulbeautytrip.com/data/current-seoul-beauty-providers.csv"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Provider-listed prices snapshot 2026-08-31 (CSV)",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "Provider-listed prices snapshot 2026-08-31 (JSON)",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.json"
+    }
+  ],
+  "measurementTechnique": "Select provider records where active=true and slug is nonempty; emit each service_prices item whose service name is nonempty and whose stored listed-price text contains at least one digit. Preserve listed-price text. Emit tax_status as included or excluded only when stored, otherwise unknown. Set listing_record_updated from updated_at with created_at as fallback. Do not calculate averages, estimates, or currency conversions.",
+  "variableMeasured": [
+    { "@type": "PropertyValue", "name": "provider_name", "description": "Published provider display name." },
+    { "@type": "PropertyValue", "name": "category", "description": "Category stored on the provider record." },
+    { "@type": "PropertyValue", "name": "area", "description": "Published provider area label." },
+    { "@type": "PropertyValue", "name": "service_name", "description": "Nonempty provider-listed service/menu name." },
+    { "@type": "PropertyValue", "name": "listed_price", "description": "Preserved stored price text containing at least one digit." },
+    { "@type": "PropertyValue", "name": "tax_status", "description": "included, excluded, or unknown." },
+    { "@type": "PropertyValue", "name": "profile_url", "description": "Canonical Seoul Beauty Trip provider-profile URL." },
+    { "@type": "PropertyValue", "name": "listing_record_updated", "description": "Provider record updated_at fallback created_at; not a price-verification date." },
+    { "@type": "PropertyValue", "name": "scope_note", "description": "Row-level export scope and limitation note." }
+  ],
+  "keywords": [
+    "Seoul",
+    "Korea",
+    "beauty services",
+    "provider-listed prices",
+    "travel research"
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "release_series",
+      "value": "Versioned snapshots are published; the initial release is 2026-08-31."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "release_artifacts",
+      "value": "The data/ snapshot files and release-manifest.json are generated and verified before the immutable GitHub release assets are uploaded."
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "release_integrity",
+      "value": "Use release-manifest.json for the release-specific row counts, file sizes, generation timestamps, and SHA-256 checksums."
+    }
+  ],
+  "conditionsOfAccess": "Public live downloads are available, but no separate copyright, database, or open-data license has been granted for this repository or its snapshots. See LICENSE-NOTICE.md before reuse.",
+  "citation": "Seoul Beauty Trip, Seoul Beauty Provider Price Dataset 2026, immutable release 2026-08-31, https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31; methodology: https://seoulbeautytrip.com/research/seoul-beauty-provider-price-dataset-2026"
+}
