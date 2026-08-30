@@ -523,7 +523,7 @@ function looksLikeHtml(buffer) {
   return prefix.includes('<!doctype html') || prefix.includes('<html')
 }
 
-async function fetchArtifact(artifact, url = artifact.sourceUrl) {
+async function fetchArtifact(artifact, url = artifact.sourceUrl, allowOctetStream = false) {
   const response = await fetch(url, {
     headers: { accept: artifact.mediaType },
     redirect: 'follow',
@@ -535,7 +535,9 @@ async function fetchArtifact(artifact, url = artifact.sourceUrl) {
   )
   const contentType = (response.headers.get('content-type') || '').toLowerCase()
   assert(
-    contentType.startsWith(artifact.mediaType),
+    contentType.startsWith(artifact.mediaType) ||
+      (allowOctetStream &&
+        contentType.startsWith('application/octet-stream')),
     'Unexpected content type for ' + artifact.filename + '.'
   )
   const buffer = Buffer.from(await response.arrayBuffer())
@@ -639,7 +641,13 @@ async function verifyReleaseAssets(rootDir = TEMPLATE_ROOT) {
   const { manifest } = await verifyLocalRelease(rootDir)
   await Promise.all(
     ARTIFACTS.map(async (artifact) => {
-      const remote = await fetchArtifact(artifact, artifact.releaseAssetUrl)
+      // GitHub release downloads use application/octet-stream even when
+      // the release API records a more specific asset media type.
+      const remote = await fetchArtifact(
+        artifact,
+        artifact.releaseAssetUrl,
+        true
+      )
       const expected = manifest.files.find(
         (entry) => entry.path === artifact.relativePath
       )
