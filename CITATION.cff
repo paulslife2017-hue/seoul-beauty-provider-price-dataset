@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the immutable 2026-08-31 GitHub release and the canonical methodology page. Verify release counts and SHA-256 checksums in release-manifest.json, and recheck current provider-listed prices before relying on a record."
+message: "Cite the versioned 2026-08-31 GitHub release and the canonical methodology page. Verify release counts and SHA-256 checksums in release-manifest.json, and recheck current provider-listed prices before relying on a record."
 title: "Seoul Beauty Provider Price Dataset 2026"
 type: dataset
 authors:
@@ -25,13 +25,13 @@ keywords:
 identifiers:
   - type: url
     value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31"
-    description: "Immutable 2026-08-31 GitHub release"
+    description: "Versioned 2026-08-31 GitHub release"
   - type: url
     value: "https://seoulbeautytrip.com/research/seoul-beauty-provider-price-dataset-2026"
     description: "Canonical methodology and research page"
   - type: url
     value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.csv"
-    description: "Immutable 2026-08-31 CSV release asset"
+    description: "Checksummed 2026-08-31 CSV release asset"
   - type: url
     value: "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/download/2026-08-31/current-seoul-beauty-prices.json"
-    description: "Immutable 2026-08-31 JSON release asset"
+    description: "Checksummed 2026-08-31 JSON release asset"

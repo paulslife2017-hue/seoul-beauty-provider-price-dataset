@@ -16,7 +16,9 @@ import { fileURLToPath } from 'node:url'
 
 const TEMPLATE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MANIFEST_NAME = 'release-manifest.json'
+const MANIFEST_SCHEMA_VERSION = 2
 const RELEASE_TAG = '2026-08-31'
+const MAINTAINER_POLICY = 'do-not-replace'
 const REPOSITORY_URL =
   'https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset'
 const RELEASE_URL = REPOSITORY_URL + '/releases/tag/' + RELEASE_TAG
@@ -350,13 +352,16 @@ function createManifest(analysis, retrieval, validatedAt = new Date()) {
   const validated = timestampPair(validatedAt)
 
   return {
-    schemaVersion: 1,
+    schemaVersion: MANIFEST_SCHEMA_VERSION,
     dataset: 'Seoul Beauty Provider Price Dataset 2026',
     release: {
       tag: RELEASE_TAG,
       repositoryUrl: REPOSITORY_URL,
       releaseUrl: RELEASE_URL,
-      immutable: true
+      versioned: true,
+      checksummed: true,
+      maintainerPolicy: MAINTAINER_POLICY,
+      platformEnforcedImmutable: false
     },
     retrieval: {
       startedAtUtc: started.utc,
@@ -400,7 +405,10 @@ function createManifest(analysis, retrieval, validatedAt = new Date()) {
 }
 
 function verifyManifestObject(manifest, analysis) {
-  assert(manifest?.schemaVersion === 1, 'Manifest schemaVersion must be 1.')
+  assert(
+    manifest?.schemaVersion === MANIFEST_SCHEMA_VERSION,
+    'Manifest schemaVersion must be ' + MANIFEST_SCHEMA_VERSION + '.'
+  )
   assert(manifest?.release?.tag === RELEASE_TAG, 'Manifest release tag is wrong.')
   assert(
     manifest?.release?.repositoryUrl === REPOSITORY_URL,
@@ -410,7 +418,26 @@ function verifyManifestObject(manifest, analysis) {
     manifest?.release?.releaseUrl === RELEASE_URL,
     'Manifest release URL is wrong.'
   )
-  assert(manifest?.release?.immutable === true, 'Manifest release is not immutable.')
+  assert(
+    manifest?.release?.versioned === true,
+    'Manifest release versioned flag is not true.'
+  )
+  assert(
+    manifest?.release?.checksummed === true,
+    'Manifest release checksummed flag is not true.'
+  )
+  assert(
+    manifest?.release?.maintainerPolicy === MAINTAINER_POLICY,
+    'Manifest maintainer policy must be ' + MAINTAINER_POLICY + '.'
+  )
+  assert(
+    manifest?.release?.platformEnforcedImmutable === false,
+    'Manifest platformEnforcedImmutable flag must be false.'
+  )
+  assert(
+    !Object.prototype.hasOwnProperty.call(manifest?.release || {}, 'immutable'),
+    'Manifest release must not use the ambiguous immutable field.'
+  )
   assert(
     manifest?.recordCount === analysis.recordCount,
     'Manifest record count does not match the artifacts.'

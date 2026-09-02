@@ -2,7 +2,7 @@
 
 This repository publishes versioned snapshots of Seoul Beauty Trip's public provider-listed price dataset. It is designed for research, citation, audit, and reproducible release management—not as a backlink-only landing page.
 
-The `2026-08-31` release is published and immutable. It contains 829 provider-listed service-price records in matching CSV and JSON files. The release manifest records retrieval times, byte counts, validation status, and SHA-256 checksums; the GitHub release publishes the two data files and the same manifest as downloadable assets.
+The `2026-08-31` release is published as a dated, versioned snapshot. It contains 829 provider-listed service-price records in matching CSV and JSON files. The release manifest records retrieval times, byte counts, validation status, and SHA-256 checksums; the GitHub release publishes the two data files and the same manifest as downloadable assets. GitHub reports that platform-enforced immutability is disabled for this release (`platformEnforcedImmutable: false`). Maintainers follow a `do-not-replace` policy: corrections are published under a new tag, and consumers should verify the manifest checksums.
 
 ## About the source directory
 
@@ -18,7 +18,7 @@ The directory is not a clinic or medical authority. A published price is not a f
 - Current provider directory: https://seoulbeautytrip.com/data/current-seoul-beauty-providers.csv
 - Editorial and corrections policy: https://seoulbeautytrip.com/about/editorial-policy
 
-The live CSV and JSON are current distributions and may change as published provider records change. Each GitHub release is an immutable, dated snapshot with its own checksums and retrieval timestamps in `release-manifest.json`.
+The live CSV and JSON are current distributions and may change as published provider records change. Each GitHub release is a dated, versioned snapshot with its own checksums and retrieval timestamps in `release-manifest.json`.
 
 ## Current methodology version
 
@@ -101,7 +101,7 @@ If an authorized maintainer already downloaded the two files into `data/`, use t
 node scripts/verify-release.mjs --write-manifest --retrieved-at 2026-08-30T17:00:00.000Z
 ```
 
-Before committing, run `node scripts/verify-release.mjs --verify`. After the GitHub release assets are uploaded, run `node scripts/verify-release.mjs --verify-assets`; it downloads each immutable asset and compares its byte count and checksum to the manifest. Also spot-check the canonical profile URLs and current provider pages. Never fabricate a checksum, source-verification date, retrieval time, or row count.
+Before committing, run `node scripts/verify-release.mjs --verify`. After the GitHub release assets are uploaded, run `node scripts/verify-release.mjs --verify-assets`; it downloads each release asset and compares its byte count and checksum to the manifest. Also spot-check the canonical profile URLs and current provider pages. Never fabricate a checksum, source-verification date, retrieval time, or row count.
 
 ## Repository release layout
 
@@ -147,7 +147,7 @@ Report a suspected error through https://seoulbeautytrip.com/contact with:
 - canonical profile URL;
 - provider-owned or official source supporting the correction.
 
-Do not overwrite an immutable release. Correct the live record through the documented editorial process, then create a new dated release and describe the change.
+Under the maintainer `do-not-replace` policy, do not replace assets on an existing release. Correct the live record through the documented editorial process, then create a new dated release and describe the change.
 
 ## Reuse status
 
@@ -160,8 +160,8 @@ The initial release passed these checks before publication:
 - `data/current-seoul-beauty-prices.csv` and `.json` were retrieved in the same 2026-08-31 KST session.
 - Both formats contain 829 normalized records and were verified as equivalent.
 - `release-manifest.json` records retrieval times, record counts, byte counts, validation status, and SHA-256 checksums.
-- `CITATION.cff` and `dataset-metadata.json` identify the repository, immutable release, canonical methodology page, and release assets.
+- `CITATION.cff` and `dataset-metadata.json` identify the repository, versioned release, canonical methodology page, and checksummed release assets.
 - The public release tag is `2026-08-31`, with CSV, JSON, and manifest assets.
 - `LICENSE-NOTICE.md` remains present; no open license is asserted without explicit authorization.
 
-Run `node scripts/verify-release.mjs --verify` for the checked-in files and `node scripts/verify-release.mjs --verify-assets` for the immutable GitHub release assets.
+Run `node scripts/verify-release.mjs --verify` for the checked-in files and `node scripts/verify-release.mjs --verify-assets` for the versioned, checksummed GitHub release assets.

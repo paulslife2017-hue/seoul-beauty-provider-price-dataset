@@ -1,11 +1,14 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "dataset": "Seoul Beauty Provider Price Dataset 2026",
   "release": {
     "tag": "2026-08-31",
     "repositoryUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset",
     "releaseUrl": "https://github.com/paulslife2017-hue/seoul-beauty-provider-price-dataset/releases/tag/2026-08-31",
-    "immutable": true
+    "versioned": true,
+    "checksummed": true,
+    "maintainerPolicy": "do-not-replace",
+    "platformEnforcedImmutable": false
   },
   "retrieval": {
     "startedAtUtc": "2026-08-30T17:06:25.216Z",
